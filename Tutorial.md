@@ -14,9 +14,13 @@ Before we begin development, there are a couple housekeeping things that need to
 
 [Overview of Game Center](https://developer.apple.com/help/app-store-connect/configure-game-center/overview-of-game-center)
 
-## Enabling Game Center
+## Enabling Game Center In Xcode:
 
-The first step in utilizing GameKit is enabling Game Center. Game Center is what makes GameKit features such as achievements, leaderboards, and multiplayer possible. It is essentially the backbone that GameKit is built upon. If you try to access Game Center features without being authenticated, your game will receive the `GKError.Code.notAuthenticated` error.
+In your Xcode project, click on the top level of the app (the folder with the App Store logo on it and click the + on the taskbar. Type in Game Center, and add it to the project. This should work as long as the previous setup step is complete. If successful, you should see Game Center in the Signing & Capabilities tab.
+
+## Initializing Game Center
+
+The first step in utilizing GameKit is initializig Game Center. Game Center is what makes GameKit features such as achievements, leaderboards, and multiplayer possible. It is essentially the backbone that GameKit is built upon. If you try to access Game Center features without being authenticated, your game will receive the `GKError.Code.notAuthenticated` error.
 
 [Enabling and configuring Game Center](https://developer.apple.com/documentation/gamekit/enabling-and-configuring-game-center)
 
