@@ -10,7 +10,9 @@ Before we begin development, there are a couple housekeeping things that need to
 
 1. Create an Xcode project. Under the iOS tab, select App for the template, and then hit next. Then, for the Organization Identifier, enter something relevant to either you or your organization. Since my team is doing this project through GVSU we used gvsu, but all that really matters is that it's something you can remember and use. For Interface, select SwiftUI instead of Storyboard, and then for Language ensure that Swift is the selected language instead of Objective-C, although in order to use SwiftUI it should clamp the language to Swift. The rest of the settings don't matter too much, so don't worry about them for our use case. The important thing is that you make note of your Bundle Identifier, which is created based on your Product Name and Organization Identifier.
 
-2.  In App Store Connect, add an app to your account that matches the Bundle Identifier from the previous step. 
+2.  In App Store Connect, add an app to your account that matches the Bundle Identifier from the previous step. Enable this version of your app for Game Center and ensure Game Center is checked in the 1.0 Prepare for Submission tab. You should see a Game Center section under Growth & Marketing, where we will later add our achievements. It is important to note that since we are doing this project through our university, our professor had to configure this step since we do not have a developer account and didn't want to pay $99 for one, so the result of this step may vary. If this doesn't work for you, refer to the following Apple documentation
+
+[Overview of Game Center](https://developer.apple.com/help/app-store-connect/configure-game-center/overview-of-game-center)
 
 ## Enabling Game Center
 
