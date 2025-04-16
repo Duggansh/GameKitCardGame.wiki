@@ -16,7 +16,10 @@ This project focuses on developing simple card and tabletop games in Swift for i
 
 <img width="559" alt="Screenshot 2025-04-16 at 3 40 45 PM" src="https://github.com/user-attachments/assets/f621c15e-6f10-4671-a0bd-b3eff8dd6ebf" />
 
-<img width="559" alt="Screenshot 2025-04-16 at 3 40 45 PM" src="https://github.com/user-attachments/assets/3ed9fac1-f99f-4da8-9232-d46cb7c464dd" />
+<img width="582" alt="Screenshot 2025-04-16 at 3 41 08 PM" src="https://github.com/user-attachments/assets/64bf7dd5-210a-4edc-95fb-5664a120c245" />
+
+<img width="632" alt="Screenshot 2025-04-16 at 3 42 18 PM" src="https://github.com/user-attachments/assets/6bb87d30-fff0-4182-bcf6-3fadd8d89a3a" />
+
 
 ### Important Details to Note
 
