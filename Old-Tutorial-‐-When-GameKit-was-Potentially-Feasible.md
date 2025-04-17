@@ -1,7 +1,5 @@
 # Overview
 
-FIXME 
-
 # Tutorial
 ---
 ## Important Details to Note
