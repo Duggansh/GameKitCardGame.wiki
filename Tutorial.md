@@ -69,6 +69,10 @@ Under the iOS tab, select App for the template, and then hit next. Then, for the
 # Programming Helper Model
 ---
 
+Now that we have an Xcode project, the first step is to pull in all the assets downloaded in the previous step. The Xcode project you created should have an image collection name Assets, which is where we will put the felt background (which we named felt-background) as well as the title screen (which we named title_screen). Simply drag these assets in from where you saved them in the previous step. When you complete this step, Assets should look like this:
+
+![Screenshot 2025-04-17 at 4 58 29 PM](https://github.com/user-attachments/assets/ed7c6f81-bc54-4f4e-b09f-7bbb329146ca)
+
 
 # Programming Tic-Tac-Toe
 ---
