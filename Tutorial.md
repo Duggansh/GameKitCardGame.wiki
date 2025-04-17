@@ -1,22 +1,20 @@
-# Tutorial
-
-## Overview
+# Overview
 ---
 
 This project focuses on developing simple card and tabletop games in Swift for iOS devices through the SwiftUI framework. The games included in this tutorial are Crazy 8's, War, and Tic-Tac-Toe. Through following this tutorial, you should have a general understanding of how to create games for Apple devices running iOS, and how to structure future game related Swift projects to create more games than the ones covered in this tutorial.
 
-### Important Details to Note
+## Important Details to Note
 ---
 
 Sadly, Apple requires you to have a developer account in order to make use of GameKit, specifically Game Center, in your project. At the time of creating this tutorial, an Apple Developer account costs $99 a year and provides a variety of features in addition to what is covered in this tutorial. Without a developer account, features such as achievements, leaderboards, and multiplayer will not be feasible through this tutorial, but you may still follow along to create the games that we've created here. This projected intended to make use of such features in the created games, but due to numerous issues with joining our professor's developer team, we were ultimately unable to make use of the vast amount of features GameKit has to offer. Rather than focus this tutorial on implementing and understanding GameKit's features, our professor instructed us to instead cover the development process for the games we've created. We apologize for the inconvenience.
 
-### Proposed Functionality
+## Proposed Functionality
 
 The application we will be creating through this tutorial is broken up into four sections, one being the launch screen and the others being the respective games we wish to implement (Crazy 8's, Tic-Tac-Toe, War). These games represent 3 tiers of complexity for creating games in Swift, with Tic-Tac-Toe being the easiest, then War, and finally Crazy 8's. You are free to follow the tutorial in any manner you wish (everything will be hyperlinked in the navigation tab), but I recommend more inexperienced programmers follow the order we lay out the games here.
 
 With that being said, let's take a look at the different games and the flow of the application we will be creating!
 
-### [App Entry Point / Game Selection Screen]( https://youtube.com/shorts/k8fsEI9-JLg)
+## [App Entry Point / Game Selection Screen]( https://youtube.com/shorts/k8fsEI9-JLg)
 
 This is the menu that the user will see upon entering the app. It's simple, but it provides easy navigation between the different games and is presentable for our purposes. In the future, you may wish to incorporate images for each of the games or alter the layout as you add more games, but since we are only creating three a simply list will suffice for this tutorial.
 
@@ -24,7 +22,7 @@ This is the menu that the user will see upon entering the app. It's simple, but 
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/347a9660-ec39-4558-b8d6-719ad83c37b6" />
 </div>
 
-### [Tic-Tac-Toe](https://youtube.com/shorts/2rULN-TJUY0)
+## [Tic-Tac-Toe](https://youtube.com/shorts/2rULN-TJUY0)
 
 This is the launch screen for Tic-Tac-Toe that the user will see upon selecting "Play Tic-Tac-Toe" from the game selection screen. The game itself is a simple 3 by 3 grid that alternates between players as they select squares on the grid. Tic-Tac-Toe is local multiplayer, meaning the game is meant to be played on a table with someone where both players are present. If you wish to make an AI for for the game, you can base it heavily off of the AI used for the other players in Crazy 8's since the logic is very similar. If you wanted to make a more advanced AI other than one that simply chooses a viable move, you could prioritize squares relative to where your previous placements are to seek out a winning formation. For this game, player 1 is always X and player 2 is always O. Once a player wins the game, a "Play Again" button appears, allowing for subsequent games if desired. There is also a back button to navigate back to the game selection screen.
 
@@ -32,7 +30,7 @@ This is the launch screen for Tic-Tac-Toe that the user will see upon selecting 
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/894f5209-6085-47b7-9f3a-1336d50ecfbd" />
 </div>
 
-### [War](https://youtube.com/shorts/x_Sebh75dT0?feature=share)
+## [War](https://youtube.com/shorts/x_Sebh75dT0?feature=share)
 
 This is the launch screen for War that the user will see upon selecting "Play War" from the game selection screen. Here you can see each player is given a deck of 26 cards (since war splits the deck in half), with the bottom deck being the player and the top being the bot you are plying against. Each time the user draws from the deck the bot will also play a card, with the higher card winning the hand. Upon one player winning the hand, the cards will be added to the bottom of the winner's deck and an animation will play. When both cards are even, a war occurs, and both players must flip their cards again to determine who gets the larger pot of cards. The game ends when one player has all the cards, which will trigger a "Play Again" button to appear, allowing for subsequent games if the player desires. There is also a back button to navigate back to the game selection screen.
 
@@ -40,7 +38,7 @@ This is the launch screen for War that the user will see upon selecting "Play Wa
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/4e2f4266-5274-46ce-8b4f-07802dd689a9" />
 </div>
 
-## Getting Started
+# Getting Started
 ---
 
 Since this project focuses on creating a game for iOS devices, we will be using Apple's Xcode IDE. To use Xcode, you must be on a Mac and have a supported version of macOS:
@@ -55,7 +53,7 @@ For this project, we are using version 16.2 of Xcode. You can check this by open
 
 <img width="539" alt="Screenshot 2025-04-17 at 2 55 41 PM" src="https://github.com/user-attachments/assets/3d42c92d-cb29-4c24-a0f5-1af32719fdb1" />
 
-### Installing Assets:
+## Installing Assets:
 
 Install the following assets for later use when developing the application.
 
@@ -65,6 +63,6 @@ Install the following assets for later use when developing the application.
 
 [Felt Poker Table Background](https://www.freepik.com/free-photos-vectors/poker-table-felt)
 
-### Creating an Xcode Project
+## Creating an Xcode Project
 
 Under the iOS tab, select App for the template, and then hit next. Then, for the Organization Identifier, enter something relevant to either you or your organization. Since my team is doing this project through GVSU we used gvsu, but all that really matters is that it's something you can remember and use. For Interface, select SwiftUI instead of Storyboard, and then for Language ensure that Swift is the selected language instead of Objective-C, although in order to use SwiftUI it should clamp the language to Swift. The rest of the settings don't matter too much, so don't worry about them for our use case. The important thing is that you make note of your Bundle Identifier, which is created based on your Product Name and Organization Identifier.
