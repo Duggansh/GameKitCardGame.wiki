@@ -129,7 +129,7 @@ struct Card: Comparable, Equatable, Hashable {
 }
 ```
 
-Card will conform to 3 different protocols: Comparable, Equatable, and Hashable. Comparable will allow us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable will let us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
+Card conforms to 3 different protocols: Comparable, Equatable, and Hashable. Comparable allows us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable lets us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
 
 ## Properties:
 
