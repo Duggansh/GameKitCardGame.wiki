@@ -47,4 +47,10 @@ Since this project focuses on creating a game for iOS devices, we will be using 
 
 <img width="850" alt="Screenshot 2025-04-17 at 2 50 00 PM" src="https://github.com/user-attachments/assets/89c01e50-5db7-4e3b-951a-d63cd61a5283" />
 
+For this project, we are using version 16.2 of Xcode. You can check this by opening Xcode, clicking Xcode on the top taskbar, and selecting "About Xcode":
+
+<img width="533" alt="Screenshot 2025-04-17 at 2 54 50 PM" src="https://github.com/user-attachments/assets/525ac72e-41af-4e3b-a0d4-9e6686a6691c" />
+
+
+
 
