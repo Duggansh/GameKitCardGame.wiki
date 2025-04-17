@@ -24,7 +24,7 @@ This is the menu that the user will see upon entering the app. It's simple, but 
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/347a9660-ec39-4558-b8d6-719ad83c37b6" />
 </div>
 
-### Tic-Tac-Toe
+### [Tic-Tac-Toe](https://youtube.com/shorts/2rULN-TJUY0)
 
 This is the launch screen for Tic-Tac-Toe that the user will see upon selecting "Play Tic-Tac-Toe" from the game selection screen. The game itself is a simple 3 by 3 grid that alternates between players as they select squares on the grid. Tic-Tac-Toe is local multiplayer, meaning the game is meant to be played on a table with someone where both players are present. If you wish to make an AI for for the game, you can base it heavily off of the AI used for the other players in Crazy 8's since the logic is very similar. If you wanted to make a more advanced AI other than one that simply chooses a viable move, you could prioritize squares relative to where your previous placements are to seek out a winning formation. For this game, player 1 is always X and player 2 is always O. Once a player wins the game, a "Play Again" button appears, allowing for subsequent games if desired. There is also a back button to navigate back to the game selection screen.
 
