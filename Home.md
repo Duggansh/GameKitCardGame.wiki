@@ -24,6 +24,8 @@ This is the menu that the user will see upon entering the app. It's simple, but 
   <img width="350" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 </div>
 
+### War Game
+
 <div>
   <img width="350" alt="Screenshot 2025-04-16 at 3 36 51 PM" src="https://github.com/user-attachments/assets/2357b000-12d3-4122-9019-8be7e9dd98ba" />
 </div>
