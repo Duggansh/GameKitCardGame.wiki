@@ -39,3 +39,7 @@ This is the launch screen for War that the user will see upon selecting "Play Wa
 <div>
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/4e2f4266-5274-46ce-8b4f-07802dd689a9" />
 </div>
+
+## Getting Started
+---
+
