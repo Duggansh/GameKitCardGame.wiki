@@ -83,7 +83,8 @@ The first thing we want in this file is a struct named Card:
 
 ![Screenshot 2025-04-17 at 5 08 10 PM](https://github.com/user-attachments/assets/b8a6c80b-dd62-4551-b45b-d8dcd4477b32)
 
-`//
+`
+//
 //  CardModel.swift
 //  GameKitSolitaire
 //
@@ -189,7 +190,8 @@ class Deck {
         drawnCards.append(drawnCard)
         return drawnCard
     }
-}`
+}
+`
 
 Card will conform to 3 different protocols: Comparable, Equatable, and Hashable. Comparable will allow us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable will let us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
 
