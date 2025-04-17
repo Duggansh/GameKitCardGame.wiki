@@ -12,6 +12,8 @@ Sadly, Apple requires you to have a developer account in order to make use of Ga
 
 ### Proposed Functionality
 
+This tutorial is broken up into 3
+
 <img width="650" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 
 <img width="598" alt="Screenshot 2025-04-16 at 3 36 51 PM" src="https://github.com/user-attachments/assets/2357b000-12d3-4122-9019-8be7e9dd98ba" />
