@@ -16,7 +16,10 @@ The application we will be creating through this tutorial is broken up into four
 
 With that being said, let's take a look at the different games and the flow of the application we will be creating!
 
-**Launch Screen / App Entry Point**
+### Launch Screen / App Entry Point
+
+This is the menu that the user will see upon entering the app. It's simple, but it provides easy navigation between the different games and is presentable for our purposes. In the future, you may wish to incorporate images for each of the games or alter the layout as you add more games, but since we are only creating three a simply list will suffice for this tutorial.
+
 <img width="350" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 
 <img width="350" alt="Screenshot 2025-04-16 at 3 36 51 PM" src="https://github.com/user-attachments/assets/2357b000-12d3-4122-9019-8be7e9dd98ba" />
