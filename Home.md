@@ -39,23 +39,3 @@ This is the launch screen for War that the user will see upon selecting "Play Wa
 <div>
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/4e2f4266-5274-46ce-8b4f-07802dd689a9" />
 </div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 39 57 PM" src="https://github.com/user-attachments/assets/e7285828-6910-4584-9c05-63b9f890bb52" />
-</div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 40 45 PM" src="https://github.com/user-attachments/assets/f621c15e-6f10-4671-a0bd-b3eff8dd6ebf" />
-</div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 38 39 PM" src="https://github.com/user-attachments/assets/a32450ee-b623-42a8-be4e-e900be11f590" />
-</div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 41 08 PM" src="https://github.com/user-attachments/assets/64bf7dd5-210a-4edc-95fb-5664a120c245" />
-</div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 42 18 PM" src="https://github.com/user-attachments/assets/6bb87d30-fff0-4182-bcf6-3fadd8d89a3a" />
-</div>
