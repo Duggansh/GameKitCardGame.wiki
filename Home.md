@@ -32,7 +32,7 @@ This is the launch screen for Tic-Tac-Toe that the user will see upon selecting 
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/894f5209-6085-47b7-9f3a-1336d50ecfbd" />
 </div>
 
-### War Game
+### [War](https://youtube.com/shorts/x_Sebh75dT0?feature=share)
 
 This is the launch screen for War that the user will see upon selecting "Play War" from the game selection screen. Here you can see each player is given a deck of 26 cards (since war splits the deck in half), with the bottom deck being the player and the top being the bot you are plying against. Each time the user draws from the deck the bot will also play a card, with the higher card winning the hand. Upon one player winning the hand, the cards will be added to the bottom of the winner's deck and an animation will play. When both cards are even, a war occurs, and both players must flip their cards again to determine who gets the larger pot of cards. The game ends when one player has all the cards, which will trigger a "Play Again" button to appear, allowing for subsequent games if the player desires. There is also a back button to navigate back to the game selection screen.
 
