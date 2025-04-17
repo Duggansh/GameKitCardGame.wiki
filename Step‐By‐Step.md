@@ -11,4 +11,9 @@ Our deck class contains three published variables as well as four functions that
  * endofDeck, which is a Boolean that is used to indicate when there are no more cards left in the cardPile
 
 <img width="344" alt="Screenshot 2025-04-17 at 3 02 48 PM" src="https://github.com/user-attachments/assets/831e5715-e75a-41d1-a500-e2ee2e4df18f" />
+<img width="288" alt="Screenshot 2025-04-17 at 3 08 34 PM" src="https://github.com/user-attachments/assets/17d43113-a514-47d7-a38a-890f80f2febb" />
+<img width="597" alt="Screenshot 2025-04-17 at 3 08 47 PM" src="https://github.com/user-attachments/assets/a7ba0402-666a-401d-8ec2-754573d4f2c8" />
 
+<img width="498" alt="Screenshot 2025-04-17 at 3 09 23 PM" src="https://github.com/user-attachments/assets/fa19df94-114a-4e07-9f35-3259aa53ba2d" />
+<img width="293" alt="Screenshot 2025-04-17 at 3 09 36 PM" src="https://github.com/user-attachments/assets/b7c5229f-c9eb-407f-98f8-0991a0d92fa1" />
+<img width="411" alt="Screenshot 2025-04-17 at 3 10 02 PM" src="https://github.com/user-attachments/assets/0865b07f-bc8a-4cb5-9fb4-c752fc12a19b" />
