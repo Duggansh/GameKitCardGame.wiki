@@ -29,7 +29,7 @@ This is the menu that the user will see upon entering the app. It's simple, but 
 This is the launch screen for Tic-Tac-Toe that the user will see upon selecting "Play Tic-Tac-Toe" from the game selection screen. The game itself is a simple 3 by 3 grid that alternates between players as they select squares on the grid. Tic-Tac-Toe is local multiplayer, meaning the game is meant to be played on a table with someone where both players are present. If you wish to make an AI for for the game, you can base it heavily off of the AI used for the other players in Crazy 8's since the logic is very similar. If you wanted to make a more advanced AI other than one that simply chooses a viable move, you could prioritize squares relative to where your previous placements are to seek out a winning formation. For this game, player 1 is always X and player 2 is always O. Once a player wins the game, a "Play Again" button appears, allowing for subsequent games if desired. There is also a back button to navigate back to the game selection screen.
 
 <div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 38 39 PM" src="https://github.com/user-attachments/assets/a32450ee-b623-42a8-be4e-e900be11f590" />
+  <img width="350" alt="Screenshot 2025-04-16 at 3 39 28 PM" src="https://github.com/user-attachments/assets/d68326cb-4695-4bc6-bbfd-05aa8f1d4a33" />
 </div>
 
 ### War Game - Launch Screen
@@ -41,15 +41,15 @@ This is the launch screen for War that the user will see upon selecting "Play Wa
 </div>
 
 <div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 39 28 PM" src="https://github.com/user-attachments/assets/d68326cb-4695-4bc6-bbfd-05aa8f1d4a33" />
-</div>
-
-<div>
   <img width="350" alt="Screenshot 2025-04-16 at 3 39 57 PM" src="https://github.com/user-attachments/assets/e7285828-6910-4584-9c05-63b9f890bb52" />
 </div>
 
 <div>
   <img width="350" alt="Screenshot 2025-04-16 at 3 40 45 PM" src="https://github.com/user-attachments/assets/f621c15e-6f10-4671-a0bd-b3eff8dd6ebf" />
+</div>
+
+<div>
+  <img width="350" alt="Screenshot 2025-04-16 at 3 38 39 PM" src="https://github.com/user-attachments/assets/a32450ee-b623-42a8-be4e-e900be11f590" />
 </div>
 
 <div>
