@@ -3,6 +3,11 @@
 As a basis for our card games, we created a general card struct as well as a general deck class in a file called CardModel.
 
 ## Card Struct
+<img width="404" alt="Screenshot 2025-04-17 at 3 11 28 PM" src="https://github.com/user-attachments/assets/a3326dd2-44a5-4b14-9c76-4d869f7179a9" />
+
+<img width="602" alt="Screenshot 2025-04-17 at 3 12 20 PM" src="https://github.com/user-attachments/assets/4cbbd95d-47ab-49ad-86c3-afa6acebe1f9" />
+<img width="468" alt="Screenshot 2025-04-17 at 3 12 32 PM" src="https://github.com/user-attachments/assets/692dbcd7-212a-4e23-ac1a-4bd1961b29ae" />
+<img width="376" alt="Screenshot 2025-04-17 at 3 12 41 PM" src="https://github.com/user-attachments/assets/33c58043-e2d0-41da-b18e-597fceec5903" />
 
 ## Deck Class
 Our deck class contains three published variables as well as four functions that cover a lot of the logic of the deck found in most card games. For our variables, we have:
