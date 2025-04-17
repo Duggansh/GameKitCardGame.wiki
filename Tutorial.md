@@ -113,6 +113,19 @@ View:
 # Programming War
 ---
 
+Model: 
+
+![Screenshot 2025-04-17 at 5 40 37 PM](https://github.com/user-attachments/assets/3341a628-d318-47ce-a579-97a5b1157d46)
+
+![Screenshot 2025-04-17 at 5 41 28 PM](https://github.com/user-attachments/assets/d0ec9974-4f35-47ab-8a0a-f0f665914e78)
+
+View:
+
+![Screenshot 2025-04-17 at 5 42 30 PM](https://github.com/user-attachments/assets/04041b13-7ba2-418c-bc98-1dbcccf4743a)
+![Screenshot 2025-04-17 at 5 42 49 PM](https://github.com/user-attachments/assets/fdaa10c7-3141-4211-9a09-b3a28c7556ff)
+![Screenshot 2025-04-17 at 5 43 03 PM](https://github.com/user-attachments/assets/5c3aba2f-ccba-4d02-bf33-75f2bbe1c8ec)
+
+
 # Programming Crazy 8's
 ---
 
