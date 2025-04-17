@@ -55,7 +55,10 @@ For this project, we are using version 16.2 of Xcode. You can check this by open
 
 <img width="539" alt="Screenshot 2025-04-17 at 2 55 41 PM" src="https://github.com/user-attachments/assets/3d42c92d-cb29-4c24-a0f5-1af32719fdb1" />
 
+### Installing Assets:
 
+[Playing Card Assets](https://moxica.itch.io/casino-playing-cards)
 
+[Playin Card Suits Background](https://www.pinterest.com/pin/407998047468791892/)
 
-
+[Felt Poker Table Background](https://www.freepik.com/free-photos-vectors/poker-table-felt)
