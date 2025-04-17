@@ -49,7 +49,8 @@ Since this project focuses on creating a game for iOS devices, we will be using 
 
 For this project, we are using version 16.2 of Xcode. You can check this by opening Xcode, clicking Xcode on the top taskbar, and selecting "About Xcode":
 
-<img width="533" alt="Screenshot 2025-04-17 at 2 54 50 PM" src="https://github.com/user-attachments/assets/525ac72e-41af-4e3b-a0d4-9e6686a6691c" />
+<img width="539" alt="Screenshot 2025-04-17 at 2 55 41 PM" src="https://github.com/user-attachments/assets/3d42c92d-cb29-4c24-a0f5-1af32719fdb1" />
+
 
 
 
