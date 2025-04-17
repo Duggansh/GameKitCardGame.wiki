@@ -57,6 +57,8 @@ For this project, we are using version 16.2 of Xcode. You can check this by open
 
 ### Installing Assets:
 
+Install the following assets for later use when developing the application.
+
 [Playing Card Assets](https://moxica.itch.io/casino-playing-cards)
 
 [Playin Card Suits Background](https://www.pinterest.com/pin/407998047468791892/)
