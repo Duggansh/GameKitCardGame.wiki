@@ -73,6 +73,9 @@ Now that we have an Xcode project, the first step is to pull in all the assets d
 
 ![Screenshot 2025-04-17 at 4 58 29 PM](https://github.com/user-attachments/assets/ed7c6f81-bc54-4f4e-b09f-7bbb329146ca)
 
+Next, we want to import the card assets that will be used by our card games. When you installed the card assets in the previous step, you should have obtained a zip folder, which once unzipped contains a subfolder named cards. In Xcode, right click on the top folder of your project and select "New File from Template". Then, search for an Asset Catalog and add one to the project named Cards. Drag the card assets inside this asset catalog, and rename them in the following fashion (do this for all suits!):
+
+![Screenshot 2025-04-17 at 5 04 56 PM](https://github.com/user-attachments/assets/b7157f41-5fb8-4d44-b22c-bb2cee9f8a45)
 
 # Programming Tic-Tac-Toe
 ---
