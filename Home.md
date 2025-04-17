@@ -12,7 +12,9 @@ Sadly, Apple requires you to have a developer account in order to make use of Ga
 
 ### Proposed Functionality
 
-This tutorial is broken up into 3
+The application we will be creating through this tutorial is broken up into four sections, one being the launch screen and the others being the respective games we wish to implement (Crazy 8's, Tic-Tac-Toe, War). These games represent 3 tiers of complexity for creating games in Swift, with Tic-Tac-Toe being the easiest, then War, and finally Crazy 8's. You are free to follow the tutorial in any manner you wish (everything will be hyperlinked in the navigation tab), but I recommend more inexperienced programmers follow the order we lay out the games here. 
+
+
 
 <img width="650" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 
