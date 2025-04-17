@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project focuses on developing simple card and tabletop games in Swift for iOS devices through the SwiftUI framework. The games included in this tutorial are: Crazy 8's, War, and Tic-Tac-Toe. Through following this tutorial, you should have a general understanding of how to create games for Apple devices running iOS, and how to structure future game related Swift projects to create more games than the ones covered in this tutorial.
+This project focuses on developing simple card and tabletop games in Swift for iOS devices through the SwiftUI framework. The games included in this tutorial are Crazy 8's, War, and Tic-Tac-Toe. Through following this tutorial, you should have a general understanding of how to create games for Apple devices running iOS, and how to structure future game related Swift projects to create more games than the ones covered in this tutorial.
 
 <img width="650" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 
