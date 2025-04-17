@@ -83,6 +83,114 @@ The first thing we want in this file is a struct named Card:
 
 ![Screenshot 2025-04-17 at 5 08 10 PM](https://github.com/user-attachments/assets/b8a6c80b-dd62-4551-b45b-d8dcd4477b32)
 
+`//
+//  CardModel.swift
+//  GameKitSolitaire
+//
+//  Created by Shane M. Duggan on 3/25/25.
+//
+
+import SwiftUI
+
+struct Card: Comparable, Equatable, Hashable {
+    var suit: String
+    var rank: String
+    var shown: Bool
+    var model: String
+    var color: String
+    var aceisHigh: Bool = true
+    
+    // conform to Comparible
+    static func < (lhs: Card, rhs: Card) -> Bool {
+        func getRankValue(card: Card) -> Int {
+            switch card.rank {
+            case "A":
+                // might in the future not want to have ace is high tied to card
+                return card.aceisHigh ? 14 : 1
+            case "J":
+                return 11
+            case "Q":
+                return 12
+            case "K":
+                return 13
+            default:
+                return Int(card.rank)!
+            }
+        }
+        
+        let lhsValue: Int = getRankValue(card: lhs)
+        let rhsValue: Int = getRankValue(card: rhs)
+
+        return lhsValue < rhsValue
+    }
+    
+    // conform to Equatable
+    static func == (lhs: Card, rhs: Card) -> Bool {
+        return lhs.suit == rhs.suit && lhs.rank == rhs.rank
+    }
+    
+    // conform to Hashable
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(suit)
+        hasher.combine(rank)
+    }
+}
+
+class Deck {
+    
+    @Published var cardPile: [Card] = []
+    @Published var drawnCards: [Card] = []
+    @Published var endofDeck: Bool = false
+    
+    init() {
+        populate()
+        shuffle()
+    }
+    
+    init(cards: [Card]){
+        cardPile = cards
+        shuffle()
+    }
+    
+    func populate() {
+        let ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+        for suit in ["clubs", "hearts", "diamonds", "spades"] {
+            for rank in ranks {
+                let color = (suit == "hearts" || suit == "diamonds") ? "red" : "black"
+                cardPile.append(Card(suit: suit, rank: rank, shown: false, model: "\(suit)_\(rank)", color: color))
+            }
+        }
+    }
+    
+    func deal(playerCount: Int, cardCount: Int) -> [[Card]] {
+        var hands: [[Card]] = []
+        for _ in 1...playerCount {
+            var hand: [Card] = []
+            for _ in 1...cardCount {
+                if let drawnCard = draw() {
+                    hand.append(drawnCard)
+                }
+            }
+            hands.append(hand)
+        }
+        return hands
+    }
+    
+    func shuffle() {
+        cardPile.shuffle()
+    }
+    
+    func draw() -> Card? {
+        if cardPile.isEmpty {
+            endofDeck = true
+            return nil
+        }
+        let drawnCard = cardPile.removeFirst()
+        drawnCards.append(drawnCard)
+        return drawnCard
+    }
+}`
+
 Card will conform to 3 different protocols: Comparable, Equatable, and Hashable. Comparable will allow us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable will let us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
 
 ## Properties:
