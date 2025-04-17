@@ -89,7 +89,14 @@ Card will conform to 3 different protocols: Comparable, Equatable, and Hashable.
 
 Card has the following properties:
 
-* Suit: The suit of the card, expressed as a string so that we can use "J, Q, K, and A" to represent non-numerically represented cards rather than assigning them arbitrary values.
+* `suit`: The suit of the card, expressed as either "clubs", "hearts", "diamonds", or "spades"
+* `rank`: The rank of the card, expressed as a string so that we can use "J", "Q", "K", and "A" to represent non-numerically represented cards rather than assigning them arbitrary values.
+* `shown`: A boolean indicating if the card is being shown (face-up) or if it should be displayed face-down with the card backing instead.
+* `model`: A string representing the image asset to use for the card, such as "diamonds_2"
+* `color`: A string representing the color of the card, which is either "red" or "black"
+* `aceisHigh`: A boolean indicating if an ace is the highest or lowest card for the game. This is set to true by default, and is not changed by any of the games implemented in this tutorial. For best practice this should be moved out of the card struct and into the specific game if this property was going to be used. For your purposes, you can simply hardcode the ace to always be high, since that is the standard for most games.
+
+Card 
 
 # Programming Tic-Tac-Toe
 ---
