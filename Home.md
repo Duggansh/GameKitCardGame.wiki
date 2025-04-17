@@ -45,6 +45,6 @@ This is the launch screen for War that the user will see upon selecting "Play Wa
 
 Since this project focuses on creating a game for iOS devices, we will be using Apple's Xcode IDE. To use Xcode, you must be on a Mac and have a supported version of macOS:
 
-<img width="800" alt="Screenshot 2025-04-17 at 2 50 00 PM" src="https://github.com/user-attachments/assets/89c01e50-5db7-4e3b-951a-d63cd61a5283" />
+<img width="850" alt="Screenshot 2025-04-17 at 2 50 00 PM" src="https://github.com/user-attachments/assets/89c01e50-5db7-4e3b-951a-d63cd61a5283" />
 
 
