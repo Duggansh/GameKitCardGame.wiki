@@ -64,10 +64,11 @@ Install the following assets for later use when developing the application.
 
 ## Creating an Xcode Project
 
-Under the iOS tab, select App for the template, and then hit next. Then, for the Organization Identifier, enter something relevant to either you or your organization. Since my team is doing this project through GVSU we used gvsu, but all that really matters is that it's something you can remember and use. For Interface, select SwiftUI instead of Storyboard, and then for Language ensure that Swift is the selected language instead of Objective-C, although in order to use SwiftUI it should clamp the language to Swift. The rest of the settings don't matter too much, so don't worry about them for our use case. The important thing is that you make note of your Bundle Identifier, which is created based on your Product Name and Organization Identifier.
+Under the iOS tab, select App for the template, and then hit next. Then, for the Organization Identifier, enter something relevant to either you or your organization. Since my team is doing this project through GVSU we used gvsu, but all that really matters is that it's something you can remember and use. For Interface, select SwiftUI instead of Storyboard, and then for Language ensure that Swift is the selected language instead of Objective-C, although in order to use SwiftUI it should clamp the language to Swift. The rest of the settings don't matter too much, so don't worry about them for our use case. The important thing is that you make note of your Bundle Identifier, which is created based on your Product Name and Organization Identifier. 
 
-# Programing Content View / General Structure
+# Programming Helper Model
 ---
+
 
 # Programming Tic-Tac-Toe
 ---
@@ -77,6 +78,11 @@ Under the iOS tab, select App for the template, and then hit next. Then, for the
 
 # Programming Crazy 8's
 ---
+
+# Programing Content View
+---
+
+The content view is the entry point of the application. This is what the user will see as soon as they open the app, so it's important to
 
 # Conclusions
 ---
