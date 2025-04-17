@@ -24,16 +24,18 @@ This is the menu that the user will see upon entering the app. It's simple, but 
   <img width="350" alt="Screenshot 2025-04-16 at 3 35 49 PM" src="https://github.com/user-attachments/assets/a6890961-70c8-40b8-9fe6-43e60dca9120" />
 </div>
 
+### Tic-Tac-Toe - Launch Screen
+
+<div>
+  <img width="350" alt="Screenshot 2025-04-16 at 3 38 39 PM" src="https://github.com/user-attachments/assets/a32450ee-b623-42a8-be4e-e900be11f590" />
+</div>
+
 ### War Game - Launch Screen
 
 This is the launch screen for War that the user will see upon selecting "Play War" from the game selection screen. Here you can see each player is given a deck of 26 cards (since war splits the deck in half), with the bottom deck being the player and the top being the bot you are plying against. Each time the user draws from the deck the bot will also play a card, with the higher card winning the hand. Upon one player winning the hand, the cards will be added to the bottom of the winner's deck and an animation will play. When both cards are even, a war occurs, and both players must flip their cards again to determine who gets the larger pot of cards. The game ends when one player has all the cards, which will trigger a "Play Again" button to appear, allowing for subsequent games if the player desires. There is also a back button to navigate back to the game selection screen.
 
 <div>
   <img width="350" alt="Screenshot 2025-04-16 at 3 36 51 PM" src="https://github.com/user-attachments/assets/2357b000-12d3-4122-9019-8be7e9dd98ba" />
-</div>
-
-<div>
-  <img width="350" alt="Screenshot 2025-04-16 at 3 38 39 PM" src="https://github.com/user-attachments/assets/a32450ee-b623-42a8-be4e-e900be11f590" />
 </div>
 
 <div>
