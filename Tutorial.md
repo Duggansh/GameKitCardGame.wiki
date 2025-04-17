@@ -58,7 +58,7 @@ Install the following assets for later use when developing the application.
 
 [Playing Card Assets](https://moxica.itch.io/casino-playing-cards)
 
-[Playin Card Suits Background](https://www.pinterest.com/pin/407998047468791892/)
+[Playing Card Suits Background](https://www.pinterest.com/pin/407998047468791892/)
 
 [Felt Poker Table Background](https://www.freepik.com/free-photos-vectors/poker-table-felt)
 
@@ -84,6 +84,12 @@ The first thing we want in this file is a struct named Card:
 ![Screenshot 2025-04-17 at 5 08 10 PM](https://github.com/user-attachments/assets/b8a6c80b-dd62-4551-b45b-d8dcd4477b32)
 
 Card will conform to 3 different protocols: Comparable, Equatable, and Hashable. Comparable will allow us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable will let us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
+
+## Properties:
+
+Card has the following properties:
+
+* Suit: The suit of the card, expressed as a string so that we can use "J, Q, K, and A" to represent non-numerically represented cards rather than assigning them arbitrary values.
 
 # Programming Tic-Tac-Toe
 ---
