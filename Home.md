@@ -16,15 +16,13 @@ The application we will be creating through this tutorial is broken up into four
 
 With that being said, let's take a look at the different games and the flow of the application we will be creating!
 
-### App Entry Point / Game Selection Screen
+### [App Entry Point / Game Selection Screen]( https://youtube.com/shorts/k8fsEI9-JLg)
 
 This is the menu that the user will see upon entering the app. It's simple, but it provides easy navigation between the different games and is presentable for our purposes. In the future, you may wish to incorporate images for each of the games or alter the layout as you add more games, but since we are only creating three a simply list will suffice for this tutorial.
 
 <div>
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/347a9660-ec39-4558-b8d6-719ad83c37b6" />
 </div>
-
-https://youtube.com/shorts/k8fsEI9-JLg
 
 ### Tic-Tac-Toe - Launch Screen
 
