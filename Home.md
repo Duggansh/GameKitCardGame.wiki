@@ -22,8 +22,9 @@ This is the menu that the user will see upon entering the app. It's simple, but 
 
 <div>
   <img width="350" alt="image" src="https://github.com/user-attachments/assets/347a9660-ec39-4558-b8d6-719ad83c37b6" />
-https://youtube.com/shorts/k8fsEI9-JLg
 </div>
+
+https://youtube.com/shorts/k8fsEI9-JLg
 
 ### Tic-Tac-Toe - Launch Screen
 
