@@ -101,6 +101,14 @@ Card
 # Programming Tic-Tac-Toe
 ---
 
+Model:
+![Screenshot 2025-04-17 at 5 34 00 PM](https://github.com/user-attachments/assets/6a8fd812-c4ca-423e-bda2-765023862a44)
+
+View:
+![Screenshot 2025-04-17 at 5 35 36 PM](https://github.com/user-attachments/assets/448ec7a1-6b03-4232-907b-19fe0c3f505a)
+![Screenshot 2025-04-17 at 5 36 22 PM](https://github.com/user-attachments/assets/58e8df98-42a3-4a23-99fb-a8b563dcbc40)
+
+
 # Programming War
 ---
 
