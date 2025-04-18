@@ -975,7 +975,61 @@ The `drawCard(playerIndex: Int, numCards: Int)` method takes two parameters: pla
     }
 ```
 
-The `playCard(playerIndex: Int, card: Card)` method is what allows the user to play a card in the game. It takes the player index and the card that the player wishes to play. Inside, we ensure that the round is not over before attempting to play a card so that the user cannot play cards while on the play again screen. Our implementation restricts playCard to only being usable for the player (index 0), but in the future it could be expanded to allow handling for multiple users to use the same method. However, since we only have 1 player with the rest being bots this logic works nicely for us. Next, we check that the card attempting to be played conforms to the rules of the game.
+The `playCard(playerIndex: Int, card: Card)` method is what allows the user to play a card in the game. It takes the player index and the card that the player wishes to play. Inside, we ensure that the round is not over before attempting to play a card so that the user cannot play cards while on the play again screen. Our implementation restricts playCard to only being usable for the player (index 0), but in the future it could be expanded to allow handling for multiple users to use the same method. However, since we only have 1 player with the rest being bots this logic works nicely for us. Next, we check that the card attempting to be played conforms to the rules of the game. These rules for Crazy 8's are fairly simple: cards played must either be the same suit or rank as the card before them. 8's are "crazy" or "wilds" and are allowed to be played in any use case. There are some special cards as well which can be reasoned through via observing the logic for them above. If the card is valid we set the message as well as special variables such as reversed and eventCard based on the type of card that was played. We remove that card from the player's hand using a closure (this is why we needed card to conform to ==), and add the card to the discardPile before progressing to the next turn.
+
+```swift
+    func botPlayTurn() {
+        if !roundIsOver {
+            // check for if there are any valid cards to play
+            var validCardFound = false
+            
+            for i in 0..<playerHands[playerTurn].count {
+                let card = playerHands[playerTurn][i] // the card the bot is looking at
+                
+                if card.suit == discardPile.last?.suit || card.rank == discardPile.last?.rank {
+                    validCardFound = true
+                    if card.rank == "2" {
+                        message = "Bot \(playerTurn) played a draw 2!"
+                        eventCard = true
+                    }
+                    else if card.rank == "J" {
+                        message = "Bot \(playerTurn) played a skip!"
+                        eventCard = true
+                    }
+                    else if card.rank == "Q" && card.suit == "spades" {
+                        message = "Bot \(playerTurn) played the Queen of Spades!"
+                        eventCard = true
+                    }
+                    else if card.rank == "K" {
+                        message = "Bot \(playerTurn) played a reverse!"
+                        reversed = !reversed
+                    }
+                    else {
+                        message = "Bot \(playerTurn) played \(card.rank) of \(card.suit)"
+                    }
+                }
+                else if card.rank == "8" {
+                    validCardFound = true
+                    message = "Bot \(playerTurn) is feeling crazy!"
+                }
+                
+                if validCardFound {
+                    // play the card
+                    playerHands[playerTurn].remove(at: i)
+                    discardPile.append(card)
+                    break
+                }
+            }
+            
+            if !validCardFound {
+                drawCard(playerIndex: playerTurn, numCards: 1)
+            }
+            else {
+                nextTurn()
+            }
+        }
+    }
+```
 
 # Programing Content View
 ---
