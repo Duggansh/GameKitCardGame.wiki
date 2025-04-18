@@ -1380,3 +1380,13 @@ The content view is the entry point of the application. This is what the user wi
 
 # See Also
 ---
+
+Since we were unable to use GameKit for the project, we didn't follow any other tutorials or instructions for creating our games. Here are some helpful links to things referenced in this tutorial as well as instructional sources we would've used if we were successful in implementing GameKit:
+
+* [Overview of Game Center](https://developer.apple.com/help/app-store-connect/configure-game-center/overview-of-game-center)
+* [Enabling and configuring Game Center](https://developer.apple.com/documentation/gamekit/enabling-and-configuring-game-center)
+* [Xcode Install](https://apps.apple.com/us/app/xcode/id497799835?mt=12)
+* [Xcode Support](https://developer.apple.com/support/xcode/)
+* [Playing Card Assets](https://moxica.itch.io/casino-playing-cards)
+* [Playing Card Suits Background](https://www.pinterest.com/pin/407998047468791892/)
+* [Felt Poker Table Background](https://www.freepik.com/free-photos-vectors/poker-table-felt)
