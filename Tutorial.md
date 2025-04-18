@@ -1031,6 +1031,8 @@ The `playCard(playerIndex: Int, card: Card)` method is what allows the user to p
     }
 ```
 
+The `botPlayTurn()` method is what handles the turns of the bots. First, we check if the round is over. Like before, this prevents the bots from playing after the round completes and the user is sitting on the play again screen. We then set a boolean named validCardFound to false, which indicates if the bot has found a playable card in their hand. By looping through the cards in the bot's hand, we search for a valid card that the bot can play. This will prioritize finding cards of the same suit or rank, and as a last resort will play the crazy 8 to avoid drawing a card, mimicking typical player behavior. If a valid card is found we play it, otherwise we simply draw a card. Since drawCard already progresses to the next turn, we want to ensure that we only call `nextTurn` within this method if we are not drawing a card and are instead playing one.
+
 # Programing Content View
 ---
 
