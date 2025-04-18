@@ -325,7 +325,7 @@ Now that we have a good idea of how the helper model works, lets begin programmi
 # Programming War
 ---
 
-## Model: 
+## Model
 
 ```swift
 import SwiftUI
@@ -457,7 +457,7 @@ Init and resetGame are identical, which is intended since upon playing the game 
 
 The compareCards method is the real meat and potatoes of the war game. This is what determines who was won the round, and who the cardsForGrabs should go to. First, both of the player's cards are added to the cardsForGrabs array. Then, we compare if player 1's card is greater than player 2's, or vice-versa. If there is a winner for the round, we set centerString to a message indicating the winner, remove the cards from cardsForGrabs, and add them to the appropriate players deck (on the bottom) before finally returing the outcome via the drawOutcome enum. If there is no winner, a war has occured! No one gets the cards, and instead we prompt the user to flip again before deciding the next result. Then, we return drawOutcome.tie to indicate a tie for the round and leave cardsForGrabs as is for the next round (so that the winner will get the all of the cards involved in the war).
 
-## View:
+## View
 
 The view is best described via comments within the file itself:
 
