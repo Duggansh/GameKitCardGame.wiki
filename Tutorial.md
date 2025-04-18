@@ -1373,7 +1373,7 @@ struct ContentView_Previews: PreviewProvider {
 }
 ```
 
-The content view is the entry point of the application. This is what the user will see as soon as they open the app, so it's important to
+The content view is the entry point of the application. This is what the user will see as soon as they open the app, with the most important section being the navigation links to the other views for the app. The rest is simple styling that can be reasoned through by reading the comments in the view. Disregard the GameCenter logic, since we were sadly unsuccessful in being able to use GameCenter due to being locked out of the Apple Developer account.
 
 # Conclusions
 ---
