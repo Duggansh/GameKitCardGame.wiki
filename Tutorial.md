@@ -129,7 +129,20 @@ struct Card: Comparable, Equatable, Hashable {
 }
 ```
 
+## Properties:
+
+Card has the following properties:
+
+* `suit`: The suit of the card, expressed as either "clubs", "hearts", "diamonds", or "spades"
+* `rank`: The rank of the card, expressed as a string so that we can use "J", "Q", "K", and "A" to represent non-numerically represented cards rather than assigning them arbitrary values.
+* `shown`: A boolean indicating if the card is being shown (face-up) or if it should be displayed face-down with the card backing instead.
+* `model`: A string representing the image asset to use for the card, such as "diamonds_2"
+* `color`: A string representing the color of the card, which is either "red" or "black"
+* `aceisHigh`: A boolean indicating if an ace is the highest or lowest card for the game. This is set to true by default, and is not changed by any of the games implemented in this tutorial. For best practice this should be moved out of the card struct and into the specific game if this property was going to be used. For your purposes, you can simply hardcode the ace to always be high, since that is the standard for most games.
+
 Card conforms to 3 different protocols: Comparable, Equatable, and Hashable. Comparable allows us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable lets us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when we override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
+
+## Methods:
 
 ```swift
 static func < (lhs: Card, rhs: Card) -> Bool {
@@ -175,19 +188,6 @@ This function overrides the == function. This will be used when we wish to check
 ```
 
 This function is what determines how cards are hashed. We want cards to be hashed based upon the suit and rank, since the hash method must be consistent with the == method so that equal cards generate the same hash value. By overriding == and <, we enable the cards to be used in collections such as sets and dictionaries. 
-
-## Properties:
-
-Card has the following properties:
-
-* `suit`: The suit of the card, expressed as either "clubs", "hearts", "diamonds", or "spades"
-* `rank`: The rank of the card, expressed as a string so that we can use "J", "Q", "K", and "A" to represent non-numerically represented cards rather than assigning them arbitrary values.
-* `shown`: A boolean indicating if the card is being shown (face-up) or if it should be displayed face-down with the card backing instead.
-* `model`: A string representing the image asset to use for the card, such as "diamonds_2"
-* `color`: A string representing the color of the card, which is either "red" or "black"
-* `aceisHigh`: A boolean indicating if an ace is the highest or lowest card for the game. This is set to true by default, and is not changed by any of the games implemented in this tutorial. For best practice this should be moved out of the card struct and into the specific game if this property was going to be used. For your purposes, you can simply hardcode the ace to always be high, since that is the standard for most games.
-
-Card 
 
 # Programming Tic-Tac-Toe
 ---
