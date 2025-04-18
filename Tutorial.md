@@ -164,7 +164,17 @@ Here we override the < function. < takes two parameters: lhs and rhs. These corr
     }
 ```
 
-This function overrides the == function. This will be used when we wish to check if 
+This function overrides the == function. This will be used when we wish to check if a card is exactly equal to another card, which we determine by ensuring the suit and rank are the same. 
+
+```swift
+    // conform to Hashable
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(suit)
+        hasher.combine(rank)
+    }
+```
+
+This function is what determines how cards are hashed. We want cards to be hashed based upon the suit and rank, since the hash method must be consistent with the == method so that equal cards generate the same hash value. By overriding == and <, we enable the cards to be used in collections such as sets and dictionaries. 
 
 ## Properties:
 
