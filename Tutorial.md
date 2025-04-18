@@ -144,6 +144,8 @@ Card conforms to 3 different protocols: Comparable, Equatable, and Hashable. Com
 
 ## Methods:
 
+### <
+
 ```swift
 static func < (lhs: Card, rhs: Card) -> Bool {
         func getRankValue(card: Card) -> Int {
@@ -170,6 +172,8 @@ static func < (lhs: Card, rhs: Card) -> Bool {
 ```
 Here we override the < function. < takes two parameters: lhs and rhs. These correspond to the left and right side of the <, and thus both must be cards, since it only makes sense to compare one card to another card. The function will return a bool indicating if the lhs is less than rhs. Inside the function, we create another function that will be used to obtain a number value for what the card represents. By switching on the card's rank, we can assign an integer based on the rank stored in card.rank. For most numbers this will simply mean casting the string to an integer, but for the ace, jack, queen, and king, we will assign a point value based on the presumed value of these cards in most card games. This is where we use the aceisHigh attribute, although as said earlier it would be better practice to include it per game rather than per each card, and for our case aces will always be high. After we get the integer value of both the left and right side of the <, we simply return if lhsValue is < rhsValue. This overridden function can now easily be used elsewhere when we want to compare the values of the cards for a game.
 
+### ==
+
 ```swift
     // conform to Equatable
     static func == (lhs: Card, rhs: Card) -> Bool {
@@ -178,6 +182,8 @@ Here we override the < function. < takes two parameters: lhs and rhs. These corr
 ```
 
 This function overrides the == function. This will be used when we wish to check if a card is exactly equal to another card, which we determine by ensuring the suit and rank are the same. 
+
+### hash
 
 ```swift
     // conform to Hashable
