@@ -888,6 +888,10 @@ reversed: A boolean indicating the direction of play, which can be reversed by t
     }
 ```
 
+The constructor for Crazy8Game is fairly simple. It receives the number of players (which in our case will always be 4), and sets defaults for the rest of the game variables. The message is initially set to "Your Turn!" since the playerTurn always starts at 0, representing the user. roundIsOver is set to false (since the game is about to start), and the drawPile is set to a new shuffled Deck. After this, `startGame()` is called.
+
+The `startGame()` method deals 7 cards to each player in the match and assigns the result of the operating to playerHands. Since Crazy 8's must start with one card in the discard pile, a card is drawn from the deck and appended to the discardPile before play can commence.
+
 # Programing Content View
 ---
 
