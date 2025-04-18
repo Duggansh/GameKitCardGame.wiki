@@ -1067,7 +1067,22 @@ The `botPlayTurn()` method is what handles the turns of the bots. First, we chec
             message = "Your Turn!"
         }
     }
+```
 
+The `nextTurn()` method is fairly simple and is responsible for progressing to the next player's turn in the game. It also handles applying special cards to the game such as draw 2's, skips (jacks), and the draw 5 (queen of spades). The notable logic for this method is the following:
+
+```swift
+        // let bots play after the player's turn
+        if playerTurn >= 1 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self.botPlayTurn()  // Pass the function as a closure
+            }
+        }
+```
+
+This logic is the backbone of how the bots function. We check if `playerTurn` is greater than 0, and if so we know we are dealing with one of the bots. Then to make the game feel more realistic, we schedule a task to run 1.5 seconds after the current time. Since this will update the UI, we need to run these tasks on the main thread, which is done via `DispatchQueue.main`. The asyncAfter signals the task will run asynchronously 1.5 seconds after the current time. We pass to it a closure that calls the `botPlayTurn()` method, effectively making the bot take their turn 1.5 seconds after the player before the them. This is helpful for mimicking actual game flow and make it seem like the bots are thinking rather than the instantly playing or drawing a card.
+
+```swift
     func checkRoundStatus() {
         // check if any player has no cards left
         if playerHands.contains(where: { $0.isEmpty }) {
@@ -1096,18 +1111,133 @@ The `botPlayTurn()` method is what handles the turns of the bots. First, we chec
     }
 ```
 
-The `nextTurn()` method is fairly simple and is responsible for progressing to the next player's turn in the game. It also handles applying special cards to the game such as draw 2's, skips (jacks), and the draw 5 (queen of spades). The notable logic for this method is the following:
+The `checkRoundStatus()` method is extremely simple and serves the purpose of checking if a player has one the round, setting the appropriate message if so. It also checks if the draw pile is empty and no one can make a valid move, in which case it makes the discard pile the new draw pile and shuffles it. `roundIsOver` is set accordingly based on if a round winning condition (a player having no cards left) is reached.
+
+## View 
+
+The Crazy 8's view is best explained through the comments inside the file:
 
 ```swift
-        // let bots play after the player's turn
-        if playerTurn >= 1 {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                self.botPlayTurn()  // Pass the function as a closure
+import SwiftUI
+
+struct Crazy8View: View {
+    @EnvironmentObject var game: Crazy8Game
+    @State private var selectedCard: Card?
+    @Environment(\.dismiss) private var dismiss // Use dismiss for NavigationStack
+    
+    // Helper function to get the image for the card model
+    func getCardImage(for card: Card) -> String {
+        return "\(card.suit)_\(card.rank)"
+    }
+    
+    var body: some View {
+        ZStack {
+            Image("felt-background")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+            
+            VStack {
+                ForEach(1..<game.playerHands.count, id: \.self) { i in
+                    Text("Bot \(i): \(game.playerHands[i].count) cards")
+                        .foregroundColor(.yellow)
+                }
+                Spacer()
+                Text(game.message)
+                    .foregroundColor(.yellow)
+                HStack {
+                    Button(action: {
+                        if game.playerTurn != 0 {
+                            game.message = "It is not your turn!"
+                        }
+                        else {
+                            game.drawCard(playerIndex: game.playerTurn, numCards: 1)
+                        }
+                    }) {
+                        Image("back05").resizable()
+                            .scaledToFit()
+                            .frame(width: 80, height: 120)
+                    }
+                    Image(game.discardPile.isEmpty ? "" : getCardImage(for: game.discardPile.last!)).resizable()
+                        .scaledToFit()
+                        .frame(width: 80, height: 120)
+                }
+                Spacer()
+                Group {
+                    if game.roundIsOver {
+                        Button(action: {
+                            game.resetGame()
+                        }) {
+                            Text("Play Again")
+                                .foregroundColor(.black)
+                                .fontWeight(.bold)
+                                .padding(.horizontal, 30)
+                                .padding(.vertical, 12)
+                                .background(Color.red)
+                                .cornerRadius(10)
+                                .shadow(radius: 10)
+                        }
+                    } else {
+                        Color.clear.frame(height: 44)
+                    }
+                }
+                ScrollView(.horizontal) {
+                    HStack {
+                        ForEach(game.playerHands[0], id: \.self) { card in
+                            Button(action: {
+                                selectedCard = card
+                            }) {
+                                Image(getCardImage(for: card))
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 80, height: 120)
+                                    .overlay(
+                                        // blue border when selected
+                                        selectedCard == card ?
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(Color.blue, lineWidth: 4) : nil
+                                    )
+                            }
+                        }
+                    }
+                }
+                .frame(width: 400.0, height: 100.0, alignment: .center)
+                Button(action: {
+                    if selectedCard != nil {
+                        game.playCard(playerIndex: 0, card: selectedCard!)
+                    }
+                }) {
+                    Text("Play Card")
+                        .foregroundStyle(.yellow)
+                }
+                Spacer()
             }
         }
-```
+        .navigationBarBackButtonHidden(true) // Hide the default back button
+        .navigationBarItems(leading:
+            Button(action: {
+                dismiss() // Use dismiss() method from Environment to pop the view
+            }) {
+                HStack {
+                    Image(systemName: "arrow.left.circle.fill") // Custom back icon
+                        .font(.title)
+                        .foregroundColor(.white)
+                    Text("Back")
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                }
+            }
+        )
+    }
+}
 
-This logic is the backbone of how the bots function. We check if the `playerTurn` is greater than 0, which represents 
+struct Crazy8View_Previews: PreviewProvider {
+    static var previews: some View {
+        Crazy8View().environmentObject(Crazy8Game(numPlayers: 4))
+    }
+}
+
+```
 
 # Programing Content View
 ---
