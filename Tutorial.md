@@ -928,6 +928,53 @@ The `startGame()` method deals 7 cards to each player in the match and assigns t
     }
 ```
 
+The `drawCard(playerIndex: Int, numCards: Int)` method takes two parameters: playerIndex and numCards. `playerIndex` represents the index for the given player in the playerHands array, with 0 representing the user and the rest representing the bots. `numCards` is the number of cards the player should draw. This will typically be 1, but in cases where a draw 2 (any 2 in the deck) or draw 5 (the queen of spades) is played, it will also be able to accommodate those. Inside the method we set a boolean named drawSuccessful to false, which is used at the end of the method to ensure we only progress to the next turn if drawing the cards was successful. Before drawing a card, we first check that the round is not over. This prevents the user from drawing a card after the round is complete when they are sitting on the play again screen. If the round is in progress, we simply loop for the number of cards to draw and add the cards to the appropriate player's hand. Notice how we also set the message depending upon whether it is a player drawing the cards or a bot. This makes the game feel more personalized, but if desired you can simplify the logic to refer to everyone in the game as "Player" along with the appropriate player index. 
+
+```swift
+    func playCard(playerIndex: Int, card: Card) {
+        if !roundIsOver {
+            if playerTurn != 0 {
+                message = "It is not your turn!"
+                return
+            }
+            
+            // basic logic for playing a card
+            if card.suit == discardPile.last?.suit || card.rank == discardPile.last?.rank || card.rank == "8" && playerIndex == playerTurn  {
+                // remove the card from the player's hand
+                playerHands[playerIndex].removeAll {$0 == card}
+                discardPile.append(card)
+                
+                if card.rank == "8" {
+                    message = "You're feeling crazy!"
+                }
+                else if card.rank == "2" {
+                    message = "You played a draw 2!"
+                    eventCard = true
+                }
+                else if card.rank == "J" {
+                    message = "You played a skip!"
+                    eventCard = true
+                }
+                else if card.rank == "Q" && card.suit == "spades" {
+                    message = "You played the Queen of Spades!"
+                    eventCard = true
+                }
+                else if card.rank == "K" {
+                    message = "You played a reverse!"
+                    reversed = !reversed
+                }
+                else {
+                    message = "You played \(card.rank) of \(card.suit)"
+                }
+                nextTurn()
+            }
+            else {
+                message = "Invalid Play!"
+            }
+        }
+    }
+```
+
 # Programing Content View
 ---
 
