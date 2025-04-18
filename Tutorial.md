@@ -388,6 +388,211 @@ The model for Tic-Tac-Toe is very simple, having only four variables and two fun
     @Published var gameEnd = false
     @Published var infoText: String = "Player 1's Turn!"
 ```
+The checkWin function is where the majority of the game logic is found. It takes a parameter of an int to determine which player's turn it is, and returns a tuple of a boolean, which indicates whether the game is over or not, and a string, which is what the game will display to the users. The board first checks to see if any column, row, or diagonal has three in a row, and if does, returns true and a string saying which player won and how they won. If none of these cases are true, then it checks to see if the board is filled up, and if so, calls a draw. Otherwise, the game continues and the string returns that it is the next player's turn.
+
+```swift
+  func checkWin(player: Int) -> (Bool,String) {
+        // Check rows
+        for row in 0..<3 {
+            if board[row][0] != "" && board[row][0] == board[row][1] && board[row][1] == board[row][2] {
+                return (true,"Player \(player) wins on row \(row + 1)!")
+            }
+        }
+
+        // Check columns
+        for col in 0..<3 {
+            if board[0][col] != "" && board[0][col] == board[1][col] && board[1][col] == board[2][col] {
+                return (true,"Player \(player) wins on column \(col + 1)!")
+            }
+        }
+
+        // Check diagonals
+        if board[0][0] != "" && board[0][0] == board[1][1] && board[1][1] == board[2][2] {
+            return (true,"Player \(player) wins on the main diagonal!")
+        }
+
+        if board[0][2] != "" && board[0][2] == board[1][1] && board[1][1] == board[2][0] {
+            return (true,"Player \(player) wins on the anti-diagonal!")
+        }
+        
+        let isBoardFull = !board.flatMap { $0 }.contains("")
+        
+        if isBoardFull{
+            return(true,"Tie Game! No Winners")
+        }
+        
+        if player == 1{
+            return (false,"Player \(player + 1)'s Turn!")
+        } else {
+            return (false,"Player \(player - 1)'s Turn!")
+        }
+    }
+```
+
+The reset game function is also quite simple. It simply changes the variables so that the board becomes empty, gameEnd is false, xTurn is true, and infoText displays that it's the first player's turn.
+
+```swift
+ func resetGame(){
+        board = Array(repeating: Array(repeating: "", count: 3), count: 3)
+        infoText = "Player 1's Turn!"
+        xTurn = true
+        gameEnd = false
+    }
+```
+
+## View
+
+```swift
+import SwiftUI
+
+struct TicTacToeView: View {
+    @EnvironmentObject var ticTacToe: TicTacToeGame
+    @Environment(\.dismiss) private var dismiss // Use dismiss for NavigationStack
+    
+    func handleTap(row: Int, col: Int) {
+        if ticTacToe.board[row][col] == "" && !ticTacToe.gameEnd {
+            if ticTacToe.xTurn {
+                ticTacToe.board[row][col] = "X"
+                (ticTacToe.gameEnd, ticTacToe.infoText) = ticTacToe.checkWin(player: 1)
+            } else {
+                ticTacToe.board[row][col] = "O"
+                (ticTacToe.gameEnd, ticTacToe.infoText) = ticTacToe.checkWin(player: 2)
+            }
+            ticTacToe.xTurn.toggle()
+        }
+    }
+    
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            
+            VStack(spacing: 20) {
+                Spacer()
+                Text(ticTacToe.infoText)
+                    .font(.title)
+                    .foregroundColor(.red)
+                    .padding(.top, 20)
+                
+                ForEach(0..<3, id: \.self) { row in
+                    HStack(spacing: 8) {
+                        ForEach(0..<3, id: \.self) { col in
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.red, lineWidth: 3)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.black))
+                                    .frame(width: 90, height: 90)
+                                
+                                Text(ticTacToe.board[row][col])
+                                    .font(.system(size: 48, weight: .bold))
+                                    .foregroundColor(ticTacToe.board[row][col] == "X" ? .red : .white)
+                            }
+                            .onTapGesture {
+                                handleTap(row: row, col: col)
+                            }
+                        }
+                    }
+                }
+                
+                Group {
+                    if ticTacToe.gameEnd {
+                        Button(action: {
+                            ticTacToe.resetGame()
+                        }) {
+                            Text("Play Again")
+                                .foregroundColor(.black)
+                                .fontWeight(.bold)
+                                .padding(.horizontal, 30)
+                                .padding(.vertical, 12)
+                                .background(Color.red)
+                                .cornerRadius(10)
+                                .shadow(radius: 10)
+                        }
+                    } else {
+                        Color.clear.frame(height: 44)
+                    }
+                }
+                .padding(.top, 20)
+                
+                Spacer()
+            }
+            .padding()
+        }.navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(action: {
+                        dismiss()
+                    }) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.backward.circle.fill")
+                                .font(.system(size: 24))
+                                .foregroundColor(.red)
+                            Text("Back")
+                                .foregroundColor(.red)
+                                .font(.headline)
+                                .fontWeight(.bold)
+                        }
+                        .padding(.vertical, 6)
+                        .padding(.horizontal, 12)
+                        .background(Color.black)
+                        .cornerRadius(12)
+                        .shadow(color: .red.opacity(0.4), radius: 6, x: 0, y: 3)
+                    }
+                }
+            }
+
+    }
+    
+} 
+
+
+struct TicTacToeView_Previews: PreviewProvider {
+    static var previews: some View {
+        TicTacToeView().environmentObject(TicTacToeGame())
+    }
+}
+```
+
+The view is mostly just visual stuff to display the board, but there is some things special to note. The function handle tap is used every time a player takes their turn on the grid. If the space is empty, the spot in the board array is filled with a respective X or O, and then is displayed on the screen. It then calls the check win function to see if the game is over. Finally, it toggles whose turn it is.
+
+```swift
+ func handleTap(row: Int, col: Int) {
+        if ticTacToe.board[row][col] == "" && !ticTacToe.gameEnd {
+            if ticTacToe.xTurn {
+                ticTacToe.board[row][col] = "X"
+                (ticTacToe.gameEnd, ticTacToe.infoText) = ticTacToe.checkWin(player: 1)
+            } else {
+                ticTacToe.board[row][col] = "O"
+                (ticTacToe.gameEnd, ticTacToe.infoText) = ticTacToe.checkWin(player: 2)
+            }
+            ticTacToe.xTurn.toggle()
+        }
+    }
+```
+
+The other special thing to note here is this group:
+
+```swift
+   Group {
+                    if ticTacToe.gameEnd {
+                        Button(action: {
+                            ticTacToe.resetGame()
+                        }) {
+                            Text("Play Again")
+                                .foregroundColor(.black)
+                                .fontWeight(.bold)
+                                .padding(.horizontal, 30)
+                                .padding(.vertical, 12)
+                                .background(Color.red)
+                                .cornerRadius(10)
+                                .shadow(radius: 10)
+                        }
+                    } else {
+                        Color.clear.frame(height: 44)
+                    }
+                }
+```
+
+This group either displays a play again button, which calls reset game, or holds empty space. This was done in order to make sure that when the play again button appeared upon game end, it wouldn't move around everything else displayed on the screen.
 
 
 # Programming War
