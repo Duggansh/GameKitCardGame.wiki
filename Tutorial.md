@@ -186,6 +186,101 @@ This function overrides the == function. This will be used when we wish to check
 
 This function is what determines how cards are hashed. We want cards to be hashed based upon the suit and rank, since the hash method must be consistent with the == method so that equal cards generate the same hash value. By overriding == and <, we enable the cards to be used in collections such as sets and dictionaries. 
 
+Next, we want to implement a class named Deck in the same file:
+
+```swift
+class Deck {
+    
+    @Published var cardPile: [Card] = []
+    @Published var drawnCards: [Card] = []
+    @Published var endofDeck: Bool = false
+    
+    init() {
+        populate()
+        shuffle()
+    }
+    
+    init(cards: [Card]){
+        cardPile = cards
+        shuffle()
+    }
+    
+    func populate() {
+        let ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+        for suit in ["clubs", "hearts", "diamonds", "spades"] {
+            for rank in ranks {
+                let color = (suit == "hearts" || suit == "diamonds") ? "red" : "black"
+                cardPile.append(Card(suit: suit, rank: rank, shown: false, model: "\(suit)_\(rank)", color: color))
+            }
+        }
+    }
+    
+    func deal(playerCount: Int, cardCount: Int) -> [[Card]] {
+        var hands: [[Card]] = []
+        for _ in 1...playerCount {
+            var hand: [Card] = []
+            for _ in 1...cardCount {
+                if let drawnCard = draw() {
+                    hand.append(drawnCard)
+                }
+            }
+            hands.append(hand)
+        }
+        return hands
+    }
+    
+    func shuffle() {
+        cardPile.shuffle()
+    }
+    
+    func draw() -> Card? {
+        if cardPile.isEmpty {
+            endofDeck = true
+            return nil
+        }
+        let drawnCard = cardPile.removeFirst()
+        drawnCards.append(drawnCard)
+        return drawnCard
+    }
+}
+```
+
+Deck has the following instance variables:
+
+* cardPile: an array of Card structs representing the draw pile
+* drawnCards: an array of Card structs representing the cards that have already been drawn from the card pile
+* endofDeck: a boolean indicating the end of the draw pile has been reached
+
+These instance variables are marked with @Published so that views that are observing them automatically update when they change, which will be important later when we begin scaffolding out the games themselves.
+
+```swift
+    init() {
+        populate()
+        shuffle()
+    }
+    
+    init(cards: [Card]){
+        cardPile = cards
+        shuffle()
+    }
+```
+
+There are two different versions of the initializer. One takes no parameters and calls the populate method (which we will cover in just a moment), and the other takes an array of cards to use for the deck and sets cardPile to these cards. Both methods call the `shuffle()` method, which is responsible for shuffling the cards in place.
+
+```swift
+    func populate() {
+        let ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+        for suit in ["clubs", "hearts", "diamonds", "spades"] {
+            for rank in ranks {
+                let color = (suit == "hearts" || suit == "diamonds") ? "red" : "black"
+                cardPile.append(Card(suit: suit, rank: rank, shown: false, model: "\(suit)_\(rank)", color: color))
+            }
+        }
+    }
+```
+
+Populate simply loops for each suit (clubs, hearts, diamonds, spades) and creates a new card of every rank for this suit. It determines if the color of the card should be read or black based on the suit, and then appends the new card to the cardPile, since no cards have been dealt yet. This method populates the cardPile with the 52 cards that make up a standard deck. Note that the model for each card is set to suit_rank, which corresponds to how we named the card assets earlier in the tutorial.
+
 # Programming Tic-Tac-Toe
 ---
 
