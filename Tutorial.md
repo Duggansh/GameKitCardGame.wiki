@@ -901,6 +901,33 @@ The constructor for Crazy8Game is fairly simple. It receives the number of playe
 
 The `startGame()` method deals 7 cards to each player in the match and assigns the result of the operating to playerHands. Since Crazy 8's must start with one card in the discard pile, a card is drawn from the deck and appended to the discardPile before play can commence.
 
+```swift
+    func drawCard(playerIndex: Int, numCards: Int) {
+        var drawSuccessful: Bool = false
+        if !roundIsOver {
+            for _ in 0..<numCards {
+                if let drawnCard = drawPile.draw() {
+                    playerHands[playerIndex].append(drawnCard)
+                    
+                    if playerIndex == 0 {
+                        message = "You drew \(numCards) card(s)"
+                    }
+                    else {
+                        message = "Bot \(playerTurn) drew \(numCards) card(s)."
+                    }
+                    drawSuccessful = true
+                }
+                else {
+                    message = "Cannot draw card"
+                }
+            }
+            if drawSuccessful {
+                nextTurn()
+            }
+        }
+    }
+```
+
 # Programing Content View
 ---
 
