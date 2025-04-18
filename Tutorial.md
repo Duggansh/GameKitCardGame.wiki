@@ -459,6 +459,8 @@ The compareCards method is the real meat and potatoes of the war game. This is w
 
 ## View:
 
+The view is best described via comments within the file itself:
+
 ```swift
 import SwiftUI
 
