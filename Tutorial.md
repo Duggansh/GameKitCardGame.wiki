@@ -281,97 +281,7 @@ There are two different versions of the initializer. One takes no parameters and
 
 Populate simply loops for each suit (clubs, hearts, diamonds, spades) and creates a new card of every rank for this suit. It determines if the color of the card should be read or black based on the suit, and then appends the new card to the cardPile, since no cards have been dealt yet. This method populates the cardPile with the 52 cards that make up a standard deck. Note that the model for each card is set to suit_rank, which corresponds to how we named the card assets earlier in the tutorial.
 
-# Programming Tic-Tac-Toe
----
-
-Model:
-![Screenshot 2025-04-17 at 5 34 00 PM](https://github.com/user-attachments/assets/6a8fd812-c4ca-423e-bda2-765023862a44)
-
-View:
-![Screenshot 2025-04-17 at 5 35 36 PM](https://github.com/user-attachments/assets/448ec7a1-6b03-4232-907b-19fe0c3f505a)
-
-![Screenshot 2025-04-17 at 5 37 56 PM](https://github.com/user-attachments/assets/1f2f2673-d1da-482d-9288-58a295f67837)
-
 ```swift
-//
-//  CardModel.swift
-//  GameKitSolitaire
-//
-//  Created by Shane M. Duggan on 3/25/25.
-//
-
-import SwiftUI
-
-struct Card: Comparable, Equatable, Hashable {
-    var suit: String
-    var rank: String
-    var shown: Bool
-    var model: String
-    var color: String
-    var aceisHigh: Bool = true
-    
-    // conform to Comparible
-    static func < (lhs: Card, rhs: Card) -> Bool {
-        func getRankValue(card: Card) -> Int {
-            switch card.rank {
-            case "A":
-                // might in the future not want to have ace is high tied to card
-                return card.aceisHigh ? 14 : 1
-            case "J":
-                return 11
-            case "Q":
-                return 12
-            case "K":
-                return 13
-            default:
-                return Int(card.rank)!
-            }
-        }
-        
-        let lhsValue: Int = getRankValue(card: lhs)
-        let rhsValue: Int = getRankValue(card: rhs)
-
-        return lhsValue < rhsValue
-    }
-    
-    // conform to Equatable
-    static func == (lhs: Card, rhs: Card) -> Bool {
-        return lhs.suit == rhs.suit && lhs.rank == rhs.rank
-    }
-    
-    // conform to Hashable
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(suit)
-        hasher.combine(rank)
-    }
-}
-
-class Deck {
-    
-    @Published var cardPile: [Card] = []
-    @Published var drawnCards: [Card] = []
-    @Published var endofDeck: Bool = false
-    
-    init() {
-        populate()
-        shuffle()
-    }
-    
-    init(cards: [Card]){
-        cardPile = cards
-        shuffle()
-    }
-    
-    func populate() {
-        let ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-        for suit in ["clubs", "hearts", "diamonds", "spades"] {
-            for rank in ranks {
-                let color = (suit == "hearts" || suit == "diamonds") ? "red" : "black"
-                cardPile.append(Card(suit: suit, rank: rank, shown: false, model: "\(suit)_\(rank)", color: color))
-            }
-        }
-    }
-    
     func deal(playerCount: Int, cardCount: Int) -> [[Card]] {
         var hands: [[Card]] = []
         for _ in 1...playerCount {
@@ -385,7 +295,11 @@ class Deck {
         }
         return hands
     }
-    
+```
+
+Deal is what distributes cards to the players of a particular game. It takes the number of players and the amount of cards to give each player, and then loops to draw a card at a time and append it to the players hand, which is an array of Card structs. Then, an array composed of each player hand array is returned, which can be used later by the games to manage each player's cards.
+
+```swift
     func shuffle() {
         cardPile.shuffle()
     }
@@ -399,23 +313,23 @@ class Deck {
         drawnCards.append(drawnCard)
         return drawnCard
     }
-}
 ```
+
+Shuffling and drawing cards are fairly straightforward. Shuffle simply takes the cardPile and calls the built in `shuffle()` method for arrays, which moves the elements around the array in place. The draw method checks if the cardPile is empty, and if so sets the boolean endofDeck to true. Otherwise, it will draw a card via removing the first card from the cardPile and appending it to drawnCards. It also returns this drawnCard to be used by the games we will be creating in just a moment. 
+
+Now that we have a good idea of how the helper model works, lets begin programming the games themselves!
+
+# Programming Tic-Tac-Toe
+---
 
 # Programming War
 ---
 
 Model: 
 
-![Screenshot 2025-04-17 at 5 40 37 PM](https://github.com/user-attachments/assets/3341a628-d318-47ce-a579-97a5b1157d46)
 
-![Screenshot 2025-04-17 at 5 41 28 PM](https://github.com/user-attachments/assets/d0ec9974-4f35-47ab-8a0a-f0f665914e78)
 
 View:
-
-![Screenshot 2025-04-17 at 5 42 30 PM](https://github.com/user-attachments/assets/04041b13-7ba2-418c-bc98-1dbcccf4743a)
-![Screenshot 2025-04-17 at 5 42 49 PM](https://github.com/user-attachments/assets/fdaa10c7-3141-4211-9a09-b3a28c7556ff)
-![Screenshot 2025-04-17 at 5 43 03 PM](https://github.com/user-attachments/assets/5c3aba2f-ccba-4d02-bf33-75f2bbe1c8ec)
 
 
 # Programming Crazy 8's
