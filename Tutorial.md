@@ -164,7 +164,7 @@ Here we override the < function. < takes two parameters: lhs and rhs. These corr
     }
 ```
 
-This function overrides the == function. This 
+This function overrides the == function. This will be used when we wish to check if 
 
 ## Properties:
 
