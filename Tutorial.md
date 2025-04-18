@@ -322,6 +322,74 @@ Now that we have a good idea of how the helper model works, lets begin programmi
 # Programming Tic-Tac-Toe
 ---
 
+## Model
+
+```swift
+import SwiftUI
+
+class TicTacToeGame: ObservableObject{
+    @Published var board: [[String]] = Array(repeating: Array(repeating: "", count: 3), count: 3)
+    @Published var xTurn = true
+    @Published var gameEnd = false
+    @Published var infoText: String = "Player 1's Turn!"
+
+    func checkWin(player: Int) -> (Bool,String) {
+        // Check rows
+        for row in 0..<3 {
+            if board[row][0] != "" && board[row][0] == board[row][1] && board[row][1] == board[row][2] {
+                return (true,"Player \(player) wins on row \(row + 1)!")
+            }
+        }
+
+        // Check columns
+        for col in 0..<3 {
+            if board[0][col] != "" && board[0][col] == board[1][col] && board[1][col] == board[2][col] {
+                return (true,"Player \(player) wins on column \(col + 1)!")
+            }
+        }
+
+        // Check diagonals
+        if board[0][0] != "" && board[0][0] == board[1][1] && board[1][1] == board[2][2] {
+            return (true,"Player \(player) wins on the main diagonal!")
+        }
+
+        if board[0][2] != "" && board[0][2] == board[1][1] && board[1][1] == board[2][0] {
+            return (true,"Player \(player) wins on the anti-diagonal!")
+        }
+        
+        let isBoardFull = !board.flatMap { $0 }.contains("")
+        
+        if isBoardFull{
+            return(true,"Tie Game! No Winners")
+        }
+        
+        if player == 1{
+            return (false,"Player \(player + 1)'s Turn!")
+        } else {
+            return (false,"Player \(player - 1)'s Turn!")
+        }
+    }
+
+    
+    func resetGame(){
+        board = Array(repeating: Array(repeating: "", count: 3), count: 3)
+        infoText = "Player 1's Turn!"
+        xTurn = true
+        gameEnd = false
+    }
+    
+}
+```
+The model for Tic-Tac-Toe is very simple, having only four variables and two functions. We have a variable board which is an array of an array of strings, which is populated to simulate the three by three grid of the board. It starts up as empty when created. The boolean variable xTurn is to keep track of whether X's or O's are playing. The boolean gameEnd variable is there to keep track of if someone has one the game or if there is a tie. Finally, the variable infoText is used to display messages to the players indicating what is going on in the game.
+
+```swift
+    @Published var board: [[String]] = Array(repeating: Array(repeating: "", count: 3), count: 3)
+    @Published var xTurn = true
+    @Published var gameEnd = false
+    @Published var infoText: String = "Player 1's Turn!"
+```
+
+
 # Programming War
 ---
 
