@@ -129,7 +129,42 @@ struct Card: Comparable, Equatable, Hashable {
 }
 ```
 
-Card conforms to 3 different protocols: Comparable, Equatable, and Hashable. Comparable allows us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable lets us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
+Card conforms to 3 different protocols: Comparable, Equatable, and Hashable. Comparable allows us to override the < function, letting us do custom comparisons between cards. Similarly, Equatable lets us override the == function, allowing for custom behavior when we want to check if 2 cards are equal. Hashable needs to be conformed to so that when we override ==, we are able to compare two Cards using only suit and rank (since that's all we care about), rather than using other properties of card such as shown, model, and color.
+
+```swift
+static func < (lhs: Card, rhs: Card) -> Bool {
+        func getRankValue(card: Card) -> Int {
+            switch card.rank {
+            case "A":
+                // might in the future not want to have ace is high tied to card
+                return card.aceisHigh ? 14 : 1
+            case "J":
+                return 11
+            case "Q":
+                return 12
+            case "K":
+                return 13
+            default:
+                return Int(card.rank)!
+            }
+        }
+        
+        let lhsValue: Int = getRankValue(card: lhs)
+        let rhsValue: Int = getRankValue(card: rhs)
+
+        return lhsValue < rhsValue
+    }
+```
+Here we override the < function. < takes two parameters: lhs and rhs. These correspond to the left and right side of the <, and thus both must be cards, since it only makes sense to compare one card to another card. The function will return a bool indicating if the lhs is less than rhs. Inside the function, we create another function that will be used to obtain a number value for what the card represents. By switching on the card's rank, we can assign an integer based on the rank stored in card.rank. For most numbers this will simply mean casting the string to an integer, but for the ace, jack, queen, and king, we will assign a point value based on the presumed value of these cards in most card games. This is where we use the aceisHigh attribute, although as said earlier it would be better practice to include it per game rather than per each card, and for our case aces will always be high. After we get the integer value of both the left and right side of the <, we simply return if lhsValue is < rhsValue. This overridden function can now easily be used elsewhere when we want to compare the values of the cards for a game.
+
+```swift
+    // conform to Equatable
+    static func == (lhs: Card, rhs: Card) -> Bool {
+        return lhs.suit == rhs.suit && lhs.rank == rhs.rank
+    }
+```
+
+This function overrides the == function. This 
 
 ## Properties:
 
