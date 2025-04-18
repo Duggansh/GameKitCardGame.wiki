@@ -626,6 +626,8 @@ struct WarView_Previews: PreviewProvider {
 # Programming Crazy 8's
 ---
 
+## Model:
+
 ```swift
 import SwiftUI
 
@@ -851,6 +853,39 @@ class Crazy8Game: ObservableObject {
         roundIsOver = false
     }
 }
+```
+
+Crazy8Game has the following instance variables:
+
+numPlayers: An integer representing the number of players in the game. For our purposes this will always be 4
+playerTurn: An integer representing who's turn it is in the game. This is used as an index for the different playerHands, so it starts at 0
+drawPile: A Deck instance representing the drawPile to pick up cards from for the game
+discardPile: An array of Card structs representing the discarded cards from the players as the game progresses. This will be reshuffled and become the new draw pile if drawPile becomes empty.
+playerHands: A 2-dimensional array of Card structs used for each player to represent the cards each player has in their hand
+message: A string representing the message we wish to display to the user on the screen indicating the status of the game. 
+roundIsOver: A boolean indicating that the current round of the game is over
+eventCard: A boolean indicating that a special card has been played.
+reversed: A boolean indicating the direction of play, which can be reversed by the Jack
+
+```swift
+    init(numPlayers: Int) {
+        self.roundIsOver = false
+        self.numPlayers = numPlayers
+        self.playerTurn = 0
+        self.drawPile = Deck() // a new shuffled deck
+        message = "Your Turn!"
+        startGame()
+    }
+    
+    func startGame() {
+        // deal 7 cards to each player
+        playerHands = drawPile.deal(playerCount: numPlayers, cardCount: 7)
+        
+        // start the discard pile with a single card
+        if let startingCard = drawPile.draw() {
+            discardPile.append(startingCard)
+        }
+    }
 ```
 
 # Programing Content View
