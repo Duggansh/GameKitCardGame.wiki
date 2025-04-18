@@ -626,7 +626,7 @@ struct WarView_Previews: PreviewProvider {
 # Programming Crazy 8's
 ---
 
-## Model:
+## Model
 
 ```swift
 import SwiftUI
@@ -974,6 +974,8 @@ The `drawCard(playerIndex: Int, numCards: Int)` method takes two parameters: pla
         }
     }
 ```
+
+The `playCard(playerIndex: Int, card: Card)` method is what allows the user to play a card in the game. It takes the player index and the card that the player wishes to play. Inside, we ensure that the round is not over before attempting to play a card so that the user cannot play cards while on the play again screen. Our implementation restricts playCard to only being usable for the player (index 0), but in the future it could be expanded to allow handling for multiple users to use the same method. However, since we only have 1 player with the rest being bots this logic works nicely for us. Next, we check that the card attempting to be played conforms to the rules of the game.
 
 # Programing Content View
 ---
