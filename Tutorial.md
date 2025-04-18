@@ -325,9 +325,88 @@ Now that we have a good idea of how the helper model works, lets begin programmi
 # Programming War
 ---
 
-Model: 
+## Model: 
+
+```swift
+import SwiftUI
+
+class WarGame: ObservableObject {
+    @Published var playerOneDeck: [Card]
+    @Published var playerTwoDeck: [Card]
+    @Published var p1Card: Card?
+    @Published var p2Card: Card?
+    @Published var centerString: String
+    @Published var cardsForGrabs: [Card]
+    @Published var gameOver: Bool
+    
+    enum drawOutcome {
+        case p1
+        case p2
+        case tie
+    }
+    
+    init() {
+        let deck: Deck = Deck()
+        deck.populate()
+        let playerDecks = deck.deal(playerCount: 2, cardCount: 26)
+        playerOneDeck = playerDecks[0]
+        playerTwoDeck = playerDecks[1]
+        centerString = ""
+        p1Card = nil
+        p2Card = nil
+        cardsForGrabs = []
+        gameOver = false
+    }
+    
+    func resetGame() {
+        let deck: Deck = Deck()
+        deck.populate()
+        let playerDecks = deck.deal(playerCount: 2, cardCount: 26)
+        playerOneDeck = playerDecks[0]
+        playerTwoDeck = playerDecks[1]
+        centerString = ""
+        p1Card = nil
+        p2Card = nil
+        cardsForGrabs = []
+        gameOver = false
+    }
+    
+    func compareCards() -> drawOutcome {
+        cardsForGrabs.append(p1Card!)
+        cardsForGrabs.append(p2Card!)
+        if p1Card! > p2Card! {
+            centerString = "Your card is higher, you win the cards!"
+            playerOneDeck.append(contentsOf: cardsForGrabs)
+            cardsForGrabs.removeAll()
+            return drawOutcome.p1
+        } else if p2Card! > p1Card! {
+            centerString = "Your card is lower, you lose the cards!"
+            playerTwoDeck.append(contentsOf: cardsForGrabs)
+            cardsForGrabs.removeAll()
+            return drawOutcome.p2
+        } else{
+            centerString = "WAR! Flip Again!"
+            return drawOutcome.tie
+        }
+        
+    }  
+}
+```
 
 
+The war model is fairly simple. First, we have the following instance variables:
+
+* playerOneDeck: Player 1's deck of cards for the game
+* playerTwoDeck: Player 2's deck of cards for the game
+* p1Card: The card played by player 1 in a given round
+* p2Card: The card played by player 2 in a given round
+* centerString: The string shown to the user in the center of the screen. This servers as a message indicating the status of a given round
+* cardsForGrabs: An array of Card structs that represent the cards up for grabs in a given round. Usually this is simply 2 cards (your card and the opponents), but in situations where there is a war it may be more
+* gameOver: A boolean indicating that the game has concluded and one player has obtained all the cards
+* drawOutcome: An enum representing who was one the given round (p1, p2, tie - in the event of a war)
+
+```swift
+```
 
 View:
 
