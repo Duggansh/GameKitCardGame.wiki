@@ -1033,6 +1033,82 @@ The `playCard(playerIndex: Int, card: Card)` method is what allows the user to p
 
 The `botPlayTurn()` method is what handles the turns of the bots. First, we check if the round is over. Like before, this prevents the bots from playing after the round completes and the user is sitting on the play again screen. We then set a boolean named validCardFound to false, which indicates if the bot has found a playable card in their hand. By looping through the cards in the bot's hand, we search for a valid card that the bot can play. This will prioritize finding cards of the same suit or rank, and as a last resort will play the crazy 8 to avoid drawing a card, mimicking typical player behavior. If a valid card is found we play it, otherwise we simply draw a card. Since drawCard already progresses to the next turn, we want to ensure that we only call `nextTurn` within this method if we are not drawing a card and are instead playing one.
 
+```swift
+    func nextTurn() {
+        checkRoundStatus()
+        
+        playerTurn = reversed ? (playerTurn + 3) % numPlayers : (playerTurn + 1) % numPlayers
+        
+        if eventCard{
+            let lastCard = discardPile.last!.rank
+            if lastCard == "2"{
+                eventCard = false
+                drawCard(playerIndex: playerTurn, numCards: 2)
+                return
+            }
+            else if lastCard == "J"{
+                eventCard = false
+                playerTurn = reversed ? (playerTurn + 3) % numPlayers : (playerTurn + 1) % numPlayers
+            }
+            else if lastCard == "Q"{
+                eventCard = false
+                drawCard(playerIndex: playerTurn, numCards: 5)
+                return
+            }
+        }
+        // let bots play after the player's turn
+        if playerTurn >= 1 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self.botPlayTurn()  // Pass the function as a closure
+            }
+        }
+        
+        if playerTurn == 0 {
+            message = "Your Turn!"
+        }
+    }
+
+    func checkRoundStatus() {
+        // check if any player has no cards left
+        if playerHands.contains(where: { $0.isEmpty }) {
+            roundIsOver = true
+            if playerTurn == 0 {
+                message = "You win the round!"
+            }
+            else {
+                message = "Bot \(playerTurn) has won the round!"
+            }
+            return
+        }
+        
+        // check if the draw pile is empty and no one can make a valid move
+        if drawPile.cardPile.isEmpty {
+            drawPile.cardPile = discardPile.shuffled()
+            
+            // start the discard pile with a single card
+            if let startingCard = drawPile.draw() {
+                discardPile.append(startingCard)
+            }
+            return
+        }
+        
+        roundIsOver = false
+    }
+```
+
+The `nextTurn()` method is fairly simple and is responsible for progressing to the next player's turn in the game. It also handles applying special cards to the game such as draw 2's, skips (jacks), and the draw 5 (queen of spades). The notable logic for this method is the following:
+
+```swift
+        // let bots play after the player's turn
+        if playerTurn >= 1 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                self.botPlayTurn()  // Pass the function as a closure
+            }
+        }
+```
+
+This logic is the backbone of how the bots function. We check if the `playerTurn` is greater than 0, which represents 
+
 # Programing Content View
 ---
 
