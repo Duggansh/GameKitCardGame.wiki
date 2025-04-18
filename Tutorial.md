@@ -1378,6 +1378,8 @@ The content view is the entry point of the application. This is what the user wi
 # Conclusions
 ---
 
+Through this tutorial you have learned to create 3 card/tabletop games of varying complexity. By creating a universal Card struct and Deck class, adding additional games besides the ones covered in this tutorial should be fairly straightforward. In the future, you may wish to add more elaborate animations, 3D models, or simply spruce up the application by scaffolding it out in a different way. An alternate approach that could be taken is to use SpriteKit alongside 3D models to lean in heavier towards tabletop games rather than 2D cards games. For this, I would look into abstracting the assets of the game and creating a reusable game table class to manage which pieces of the game can be manipulated by the players. You may also wish to create multiplayer games or games with achievements using GameKit, which is what we intended to utilize as well before we were roadblocked. To do this, the games may need restructuring and could all refer to a common file for authenticating GameCenter or progressing achievements in a reusable way rather than being specific to each game. Such abstractions could also be made with implementing online multiplayer via GameKit rather than using local multiplayer or bots. Apple has documentation for implementing such features through GameKit, but sadly since we were unable to make use of the kit due to lack of access to a developer account we are unable to give proper step-by-step procedure for alternatives for creating such a game.
+
 # See Also
 ---
 
